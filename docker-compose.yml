@@ -1,0 +1,19 @@
+services:
+  postgres:
+    container_name: wallet_db
+    image: postgres:15-alpine
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - '4432:5432'
+    volumes:
+      - wallet_tracker_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER}']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  wallet_tracker_pgdata:
